@@ -23,11 +23,6 @@ jobs:
           sudo apt-get install -y bc bison flex libssl-dev libelf-dev make git xz-utils \
             python3 clang lld llvm gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu
 
-      - name: Patch python2 to python3
-        run: |
-          sed -i 's/cmd_mkdtimg = python2/cmd_mkdtimg = python3/' scripts/Makefile.lib
-          sed -i 's/xrange(/range(/g' scripts/dtc/libfdt/mkdtboimg.py
-
       - name: Show toolchain
         run: |
           clang --version
