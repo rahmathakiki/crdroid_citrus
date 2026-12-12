@@ -1,0 +1,33 @@
+name: Build kernel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison flex libssl-dev libelf-dev make git xz-utils
+
+      - name: Set up toolchain
+        run: |
+          # FILL: toolchain clang yang dipakai crdroid (path atau repo)
+          echo "CLANG_DIR=$HOME/clang" >> $GITHUB_ENV
+
+      - name: Configure
+        run: make O=out ARCH=arm64 CC=clang LLVM=1 vendor/chime_defconfig
+
+      - name: Build
+        run: make O=out ARCH=arm64 CC=clang LLVM=1 -j$(nproc)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kernel-citrus
+          path: out/arch/arm64/boot/
