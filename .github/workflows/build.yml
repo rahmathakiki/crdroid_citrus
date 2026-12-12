@@ -5,6 +5,12 @@ on:
     branches: [main]
   workflow_dispatch:
 
+env:
+  ARCH: arm64
+  LLVM: 1
+  LLVM_IAS: 1
+  CROSS_COMPILE: aarch64-linux-gnu-
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,18 +20,20 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y bc bison flex libssl-dev libelf-dev make git xz-utils
+          sudo apt-get install -y bc bison flex libssl-dev libelf-dev make git xz-utils \
+            python3 clang lld llvm gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu
 
-      - name: Set up toolchain
+      - name: Show toolchain
         run: |
-          # FILL: toolchain clang yang dipakai crdroid (path atau repo)
-          echo "CLANG_DIR=$HOME/clang" >> $GITHUB_ENV
+          clang --version
+          ld.lld --version
+          aarch64-linux-gnu-gcc --version
 
       - name: Configure
-        run: make O=out ARCH=arm64 CC=clang LLVM=1 vendor/chime_defconfig
+        run: make O=out vendor/chime_defconfig
 
       - name: Build
-        run: make O=out ARCH=arm64 CC=clang LLVM=1 -j$(nproc)
+        run: make O=out -j$(nproc)
 
       - uses: actions/upload-artifact@v4
         with:
