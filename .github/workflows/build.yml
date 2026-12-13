@@ -20,8 +20,23 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y bc bison flex libssl-dev libelf-dev make git xz-utils \
-            python3 clang lld llvm gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu \
+            python3 curl gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu \
             libc6-dev-arm64-cross
+
+      - name: Install Neutron Clang (latest)
+        run: |
+          mkdir -p "$HOME/toolchains/neutron-clang"
+          cd "$HOME/toolchains/neutron-clang"
+          bash <(curl -s "https://raw.githubusercontent.com/Neutron-Toolchains/antman/main/antman") -S=latest
+          NEUTRON_CLANG=$(find "$HOME/toolchains/neutron-clang" -type f -path "*/bin/clang" | head -1)
+          test -n "$NEUTRON_CLANG" || { echo "clang Neutron tidak ditemukan"; exit 1; }
+          echo "$(dirname "$NEUTRON_CLANG")" >> "$GITHUB_PATH"
+
+      - name: Show toolchain
+        run: |
+          clang --version
+          ld.lld --version
+          aarch64-linux-gnu-gcc --version
 
       - name: Configure and build
         run: |
@@ -32,7 +47,8 @@ jobs:
       - name: Repack boot.img
         run: |
           python3 tools/repack_boot.py --stock boot/boot_stock.img \
-            --kernel out/arch/arm64/boot/Image --out boot.img
+            --kernel out/arch/arm64/boot/Image --out boot.img \
+            --cmdline-append "ring0rw.allowed_uid=10219"
 
       - name: Build ring0tool
         run: |
