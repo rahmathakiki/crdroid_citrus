@@ -28,7 +28,6 @@ jobs:
           mkdir -p "$HOME/toolchains/neutron-clang"
           cd "$HOME/toolchains/neutron-clang"
           bash <(curl -s "https://raw.githubusercontent.com/Neutron-Toolchains/antman/main/antman") -S=latest
-          ls -la "$HOME/toolchains/neutron-clang/bin" 2>/dev/null || true
           NEUTRON_CLANG=$(find "$HOME/toolchains/neutron-clang" -path "*/bin/clang" | head -1)
           test -n "$NEUTRON_CLANG" || { echo "clang Neutron tidak ditemukan"; exit 1; }
           echo "$(dirname "$NEUTRON_CLANG")" >> "$GITHUB_PATH"
@@ -48,17 +47,11 @@ jobs:
       - name: Repack boot.img
         run: |
           python3 tools/repack_boot.py --stock boot/boot_stock.img \
-            --kernel out/arch/arm64/boot/Image --out boot.img \
-            --cmdline-append "ring0rw.allowed_uid=10219"
-
-      - name: Build ring0tool
-        run: |
-          mkdir -p dist
-          aarch64-linux-gnu-gcc -O2 -static -Wall -Werror \
-            -o dist/ring0tool tools/ring0/ring0tool.c
+            --kernel out/arch/arm64/boot/Image --out boot.img
 
       - name: Package artifact
         run: |
+          mkdir -p dist
           cp boot.img dist/
           cp out/arch/arm64/boot/dtbo.img dist/
           cp build.log dist/
@@ -73,7 +66,6 @@ jobs:
             echo "gcc: $(aarch64-linux-gnu-gcc --version | head -1)"
             echo "boot.img size: $(stat -c%s boot.img) bytes"
             echo "dtbo.img size: $(stat -c%s dist/dtbo.img) bytes"
-            echo "ring0tool size: $(stat -c%s dist/ring0tool) bytes"
           } > dist/info.txt
           cat dist/info.txt
 

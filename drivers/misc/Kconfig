@@ -690,10 +690,3 @@ config OKL4_LINK_SHBUF
 	      transport. This driver presents the link to Linux as a character device
 	      which can be written to or read from to access the shared memory. An ioctl
 	      on the device is used to send a virtual interrupt to the partner cell.
-
-config RING0_RW
-	bool "Ring 0 process memory read/write device"
-	default n
-	help
-	  Adds /dev/ring0rw (mode 0600) for reading and writing the user
-	  memory of another process from kernel space via access_process_vm().
