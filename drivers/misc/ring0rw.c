@@ -5,12 +5,15 @@
  * Device: /dev/ring0rw (mode 0600, root only)
  * ioctl RING0RW_READ / RING0RW_WRITE with struct ring0rw_req.
  */
+#include <linux/errno.h>
 #include <linux/fs.h>
+#include <linux/kernel.h>
 #include <linux/miscdevice.h>
 #include <linux/module.h>
 #include <linux/mm.h>
 #include <linux/pid.h>
 #include <linux/sched.h>
+#include <linux/sched/task.h>
 #include <linux/slab.h>
 #include <linux/uaccess.h>
 #include <linux/types.h>
