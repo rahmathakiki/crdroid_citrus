@@ -41,7 +41,7 @@ jobs:
       - name: Configure and build
         run: |
           set -o pipefail
-          make O=out vendor/chime_defconfig 2>&1 | tee build.log
+          make O=out vendor/citrus-stock-perf_defconfig 2>&1 | tee build.log
           make O=out -j$(nproc) 2>&1 | tee -a build.log
 
       - name: Repack boot.img
@@ -53,19 +53,17 @@ jobs:
         run: |
           mkdir -p dist
           cp boot.img dist/
-          cp out/arch/arm64/boot/dtbo.img dist/
           cp build.log dist/
           {
             echo "commit: ${{ github.sha }}"
             echo "date: $(date -u)"
             echo "kernel: $(make kernelversion)"
-            echo "defconfig: vendor/chime_defconfig"
+            echo "defconfig: vendor/citrus-stock-perf_defconfig"
             echo "boot base: boot/boot_stock.img"
             echo "clang: $(clang --version | head -1)"
             echo "ld: $(ld.lld --version | head -1)"
             echo "gcc: $(aarch64-linux-gnu-gcc --version | head -1)"
             echo "boot.img size: $(stat -c%s boot.img) bytes"
-            echo "dtbo.img size: $(stat -c%s dist/dtbo.img) bytes"
           } > dist/info.txt
           cat dist/info.txt
 
