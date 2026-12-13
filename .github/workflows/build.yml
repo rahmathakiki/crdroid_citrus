@@ -22,29 +22,38 @@ jobs:
           sudo apt-get install -y bc bison flex libssl-dev libelf-dev make git xz-utils \
             python3 clang lld llvm gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu
 
-      - name: Show toolchain
+      - name: Configure and build
         run: |
-          clang --version
-          ld.lld --version
-          aarch64-linux-gnu-gcc --version
-
-      - name: Configure
-        run: make O=out vendor/chime_defconfig
-
-      - name: Build
-        run: make O=out -j$(nproc)
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: kernel-citrus
-          path: out/arch/arm64/boot/
+          set -o pipefail
+          make O=out vendor/chime_defconfig 2>&1 | tee build.log
+          make O=out -j$(nproc) 2>&1 | tee -a build.log
 
       - name: Repack boot.img
         run: |
           python3 tools/repack_boot.py --stock boot/boot_stock.img \
             --kernel out/arch/arm64/boot/Image --out boot.img
 
+      - name: Package artifact
+        run: |
+          mkdir -p dist
+          cp boot.img dist/
+          cp out/arch/arm64/boot/dtbo.img dist/
+          cp build.log dist/
+          {
+            echo "commit: ${{ github.sha }}"
+            echo "date: $(date -u)"
+            echo "kernel: $(make kernelversion)"
+            echo "defconfig: vendor/chime_defconfig"
+            echo "boot base: boot/boot_stock.img"
+            echo "clang: $(clang --version | head -1)"
+            echo "ld: $(ld.lld --version | head -1)"
+            echo "gcc: $(aarch64-linux-gnu-gcc --version | head -1)"
+            echo "boot.img size: $(stat -c%s boot.img) bytes"
+            echo "dtbo.img size: $(stat -c%s dist/dtbo.img) bytes"
+          } > dist/info.txt
+          cat dist/info.txt
+
       - uses: actions/upload-artifact@v4
         with:
-          name: boot-citrus
-          path: boot.img
+          name: crdroid-citrus-build
+          path: dist/
