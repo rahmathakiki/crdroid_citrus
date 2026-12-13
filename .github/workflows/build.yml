@@ -28,7 +28,8 @@ jobs:
           mkdir -p "$HOME/toolchains/neutron-clang"
           cd "$HOME/toolchains/neutron-clang"
           bash <(curl -s "https://raw.githubusercontent.com/Neutron-Toolchains/antman/main/antman") -S=latest
-          NEUTRON_CLANG=$(find "$HOME/toolchains/neutron-clang" -type f -path "*/bin/clang" | head -1)
+          ls -la "$HOME/toolchains/neutron-clang/bin" 2>/dev/null || true
+          NEUTRON_CLANG=$(find "$HOME/toolchains/neutron-clang" -path "*/bin/clang" | head -1)
           test -n "$NEUTRON_CLANG" || { echo "clang Neutron tidak ditemukan"; exit 1; }
           echo "$(dirname "$NEUTRON_CLANG")" >> "$GITHUB_PATH"
 
