@@ -38,3 +38,13 @@ jobs:
         with:
           name: kernel-citrus
           path: out/arch/arm64/boot/
+
+      - name: Repack boot.img
+        run: |
+          python3 tools/repack_boot.py --stock boot/boot_stock.img \
+            --kernel out/arch/arm64/boot/Image --out boot.img
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: boot-citrus
+          path: boot.img
