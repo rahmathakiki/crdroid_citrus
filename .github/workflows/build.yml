@@ -3,6 +3,7 @@ name: Build kernel
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 env:
   ARCH: arm64
