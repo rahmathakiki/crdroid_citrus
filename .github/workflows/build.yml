@@ -48,6 +48,7 @@ jobs:
           set -o pipefail
           make O=out vendor/chime_defconfig 2>&1 | tee build.log
           make O=out -j$(nproc) 2>&1 | tee -a build.log
+          make O=out -j$(nproc) modules 2>&1 | tee -a build.log
 
       - name: Repack boot.img
         run: |
@@ -58,6 +59,7 @@ jobs:
         run: |
           mkdir -p dist
           cp boot.img dist/
+          cp out/drivers/wanbai/wanbai.ko dist/
           cp out/arch/arm64/boot/dtbo.img dist/
           cp build.log dist/
           {
