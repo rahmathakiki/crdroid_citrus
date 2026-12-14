@@ -1,0 +1,7 @@
+config WANBAI_DRIVER
+	tristate "Wanbai Driver"
+	default y
+	help
+	  Character device for reading and writing the memory of a target
+	  process and resolving the base address of a loaded library.
+	  Y builds it into the kernel, M builds wanbai.ko.

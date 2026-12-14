@@ -1,0 +1,115 @@
+scripts/kconfig/conf -s --syncconfig Kconfig
+../scripts/mod/modpost.c:661:7: warning: implicit declaration of function 'ELF64_ST_BIND' [-Wimplicit-function-declaration]
+  661 |                 if (ELF_ST_BIND(sym->st_info) != STB_GLOBAL &&
+      |                     ^
+../scripts/mod/modpost.h:44:21: note: expanded from macro 'ELF_ST_BIND'
+   44 | #define ELF_ST_BIND ELF64_ST_BIND
+      |                     ^
+/data/data/com.termux/files/usr/bin/../../usr/include/linux/elf.h:112:26: note: expanded from macro 'ELF64_ST_BIND'
+  112 | #define ELF64_ST_BIND(x) ELF_ST_BIND(x)
+      |                          ^
+../scripts/mod/modpost.h:44:21: note: expanded from macro 'ELF_ST_BIND'
+   44 | #define ELF_ST_BIND ELF64_ST_BIND
+      |                     ^
+../scripts/mod/modpost.c:675:8: warning: implicit declaration of function 'ELF64_ST_TYPE' [-Wimplicit-function-declaration]
+  675 |                         if (ELF_ST_TYPE(sym->st_info) == STT_SPARC_REGISTER)
+      |                             ^
+../scripts/mod/modpost.h:45:21: note: expanded from macro 'ELF_ST_TYPE'
+   45 | #define ELF_ST_TYPE ELF64_ST_TYPE
+      |                     ^
+/data/data/com.termux/files/usr/bin/../../usr/include/linux/elf.h:113:26: note: expanded from macro 'ELF64_ST_TYPE'
+  113 | #define ELF64_ST_TYPE(x) ELF_ST_TYPE(x)
+      |                          ^
+../scripts/mod/modpost.h:45:21: note: expanded from macro 'ELF_ST_TYPE'
+   45 | #define ELF_ST_TYPE ELF64_ST_TYPE
+      |                     ^
+../scripts/mod/modpost.c:1287:7: warning: implicit declaration of function 'ELF64_ST_TYPE' [-Wimplicit-function-declaration]
+ 1287 |                 if (ELF_ST_TYPE(sym->st_info) == STT_SECTION)
+      |                     ^
+../scripts/mod/modpost.h:45:21: note: expanded from macro 'ELF_ST_TYPE'
+   45 | #define ELF_ST_TYPE ELF64_ST_TYPE
+      |                     ^
+/data/data/com.termux/files/usr/bin/../../usr/include/linux/elf.h:113:26: note: expanded from macro 'ELF64_ST_TYPE'
+  113 | #define ELF64_ST_TYPE(x) ELF_ST_TYPE(x)
+      |                          ^
+../scripts/mod/modpost.h:45:21: note: expanded from macro 'ELF_ST_TYPE'
+   45 | #define ELF_ST_TYPE ELF64_ST_TYPE
+      |                     ^
+../scripts/mod/modpost.c:1383:10: warning: implicit declaration of function 'ELF64_ST_TYPE' [-Wimplicit-function-declaration]
+ 1383 |                 return ELF_ST_TYPE(sym->st_info) == STT_FUNC;
+      |                        ^
+../scripts/mod/modpost.h:45:21: note: expanded from macro 'ELF_ST_TYPE'
+   45 | #define ELF_ST_TYPE ELF64_ST_TYPE
+      |                     ^
+/data/data/com.termux/files/usr/bin/../../usr/include/linux/elf.h:113:26: note: expanded from macro 'ELF64_ST_TYPE'
+  113 | #define ELF64_ST_TYPE(x) ELF_ST_TYPE(x)
+      |                          ^
+../scripts/mod/modpost.h:45:21: note: expanded from macro 'ELF_ST_TYPE'
+   45 | #define ELF_ST_TYPE ELF64_ST_TYPE
+      |                     ^
+In file included from ../scripts/selinux/genheaders/genheaders.c:6:
+In file included from /data/data/com.termux/files/usr/bin/../../usr/include/stdio.h:42:
+In file included from /data/data/com.termux/files/usr/bin/../../usr/include/sys/types.h:40:
+/data/data/com.termux/files/usr/bin/../../usr/include/bits/pthread_types.h:50:20: error: expected member name or ';' after declaration specifiers
+   50 |   int64_t __private[4];
+      |   ~~~~~~~          ^
+/data/data/com.termux/files/usr/bin/../../usr/include/bits/pthread_types.h:60:20: error: expected member name or ';' after declaration specifiers
+   60 |   int32_t __private[12];
+      |   ~~~~~~~          ^
+/data/data/com.termux/files/usr/bin/../../usr/include/bits/pthread_types.h:72:20: error: expected member name or ';' after declaration specifiers
+   72 |   int32_t __private[10];
+      |   ~~~~~~~          ^
+/data/data/com.termux/files/usr/bin/../../usr/include/bits/pthread_types.h:85:20: error: expected member name or ';' after declaration specifiers
+   85 |   int32_t __private[14];
+      |   ~~~~~~~          ^
+In file included from ../scripts/selinux/genheaders/genheaders.c:8:
+In file included from /data/data/com.termux/files/usr/bin/../../usr/include/unistd.h:36:
+In file included from /data/data/com.termux/files/usr/bin/../../usr/include/sys/select.h:42:
+In file included from /data/data/com.termux/files/usr/bin/../../usr/include/signal.h:37:
+/data/data/com.termux/files/usr/bin/../../usr/include/bits/signal_types.h:124:8: error: redefinition of 'sigaction'
+  124 | struct sigaction { __SIGACTION_BODY };
+      |        ^
+../include/uapi/asm-generic/signal.h:104:8: note: previous definition is here
+  104 | struct sigaction {
+      |        ^
+5 errors generated.
+make[4]: *** [scripts/Makefile.host:90: scripts/selinux/genheaders/genheaders] Error 1
+make[3]: *** [../scripts/Makefile.build:642: scripts/selinux/genheaders] Error 2
+make[2]: *** [../scripts/Makefile.build:642: scripts/selinux] Error 2
+make[2]: *** Waiting for unfinished jobs....
+4 warnings generated.
+../scripts/mod/file2alias.c:1367:6: warning: implicit declaration of function 'ELF64_ST_TYPE' [-Wimplicit-function-declaration]
+ 1367 |         if (ELF_ST_TYPE(sym->st_info) != STT_OBJECT)
+      |             ^
+../scripts/mod/modpost.h:45:21: note: expanded from macro 'ELF_ST_TYPE'
+   45 | #define ELF_ST_TYPE ELF64_ST_TYPE
+      |                     ^
+/data/data/com.termux/files/usr/bin/../../usr/include/linux/elf.h:113:26: note: expanded from macro 'ELF64_ST_TYPE'
+  113 | #define ELF64_ST_TYPE(x) ELF_ST_TYPE(x)
+      |                          ^
+../scripts/mod/modpost.h:45:21: note: expanded from macro 'ELF_ST_TYPE'
+   45 | #define ELF_ST_TYPE ELF64_ST_TYPE
+      |                     ^
+1 warning generated.
+ld.lld: error: undefined symbol: ELF64_ST_BIND
+>>> referenced by modpost.c
+>>>               scripts/mod/modpost.o:(read_symbols)
+>>> referenced by modpost.c
+>>>               scripts/mod/modpost.o:(read_symbols)
+>>> referenced by modpost.c
+>>>               scripts/mod/modpost.o:(read_symbols)
+
+ld.lld: error: undefined symbol: ELF64_ST_TYPE
+>>> referenced by modpost.c
+>>>               scripts/mod/modpost.o:(read_symbols)
+>>> referenced by modpost.c
+>>>               scripts/mod/modpost.o:(check_section_mismatch)
+>>> referenced by modpost.c
+>>>               scripts/mod/modpost.o:(check_section_mismatch)
+>>> referenced 4 more times
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+make[3]: *** [scripts/Makefile.host:99: scripts/mod/modpost] Error 1
+make[2]: *** [../scripts/Makefile.build:642: scripts/mod] Error 2
+make[1]: *** [/data/data/com.termux/files/home/crdroid_citrus/Makefile:1272: scripts] Error 2
+make[1]: *** Waiting for unfinished jobs....
+make: *** [Makefile:146: sub-make] Error 2
