@@ -3,7 +3,6 @@ name: Build kernel
 on:
   push:
     branches: [main]
-  workflow_dispatch:
 
 concurrency:
   group: build-kernel-${{ github.ref }}
